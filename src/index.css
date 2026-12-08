@@ -1,0 +1,306 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+html.dark {
+  --pw-bg: #080B12;
+  --pw-bg-secondary: #101622;
+  --pw-surface: #151E2B;
+  --pw-surface-elevated: #1A2434;
+  --pw-border: rgba(255, 255, 255, 0.08);
+  --pw-border-strong: rgba(255, 255, 255, 0.14);
+  --pw-accent: #8B5CF6;
+  --pw-cyan: #20D6C7;
+  --pw-positive: #27D69B;
+  --pw-negative: #FF647C;
+  --pw-text: #F5F7FA;
+  --pw-muted: #929BAD;
+  color-scheme: dark;
+}
+
+html.light {
+  --pw-bg: #F4F7FB;
+  --pw-bg-secondary: #FFFFFF;
+  --pw-surface: #F1F5F9;
+  --pw-surface-elevated: #E8EEF6;
+  --pw-border: rgba(15, 23, 42, 0.09);
+  --pw-border-strong: rgba(15, 23, 42, 0.16);
+  --pw-accent: #7C3AED;
+  --pw-cyan: #0D9488;
+  --pw-positive: #059669;
+  --pw-negative: #E11D48;
+  --pw-text: #0F172A;
+  --pw-muted: #475569;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--pw-bg);
+    color: var(--pw-text);
+    font-family: 'Inter', 'Manrope', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--pw-bg);
+    color: var(--pw-text);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Precision architectural grid background */
+.pw-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+html.light .pw-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+}
+
+.pw-dot-bg {
+  background-image: radial-gradient(rgba(146, 155, 173, 0.16) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+html.light .pw-dot-bg {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.1) 1px, transparent 1px);
+}
+
+/* Subtle violet-to-cyan gradient text */
+.pw-gradient-text {
+  background: linear-gradient(135deg, #F5F7FA 15%, #B99BFF 58%, #20D6C7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+html.light .pw-gradient-text {
+  background: linear-gradient(135deg, #1E1B4B 10%, #7C3AED 55%, #0D9488 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.pw-accent-text {
+  background: linear-gradient(135deg, #8B5CF6 0%, #20D6C7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+html.light .pw-accent-text {
+  background: linear-gradient(135deg, #7C3AED 0%, #0D9488 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Precision hairline surface */
+.pw-panel {
+  background-color: var(--pw-bg-secondary);
+  border: 1px solid var(--pw-border);
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.04) inset, 0 14px 36px -18px rgba(0, 0, 0, 0.75);
+}
+
+html.light .pw-panel {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 26px -14px rgba(15, 23, 42, 0.12);
+}
+
+.pw-surface {
+  background-color: var(--pw-surface);
+  border: 1px solid var(--pw-border);
+}
+
+/* Best deal subtle gradient border */
+.pw-best-deal {
+  position: relative;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.09) 0%, rgba(32, 214, 199, 0.06) 100%), #151E2B;
+  border: 1px solid rgba(32, 214, 199, 0.36);
+  box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.14) inset, 0 10px 28px -14px rgba(32, 214, 199, 0.25);
+}
+
+html.light .pw-best-deal {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.07) 0%, rgba(13, 148, 136, 0.08) 100%), #FFFFFF;
+  border: 1px solid rgba(13, 148, 136, 0.42);
+  box-shadow: 0 8px 24px -12px rgba(13, 148, 136, 0.18);
+}
+
+/* ============================================================
+   Light Mode Precision Overrides
+   Harmonizes dark utility tokens into a crisp Stripe/Apple light palette
+   ============================================================ */
+html.light .bg-\[\#080B12\],
+html.light .bg-\[\#080B12\]\/90,
+html.light .bg-\[\#080B12\]\/85,
+html.light .bg-\[\#080B12\]\/80,
+html.light .bg-\[\#080B12\]\/70,
+html.light .bg-\[\#080B12\]\/60 {
+  background-color: #F4F7FB !important;
+}
+
+html.light header.bg-\[\#080B12\]\/90,
+html.light header.bg-\[\#080B12\]\/85 {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+}
+
+html.light .bg-\[\#06090F\],
+html.light .bg-\[\#0A0E17\],
+html.light .bg-\[\#0B0F19\],
+html.light .bg-\[\#0B101A\],
+html.light .bg-\[\#0D131F\] {
+  background-color: #EEF2F8 !important;
+}
+
+html.light .bg-\[\#101622\],
+html.light .bg-\[\#101622\]\/90,
+html.light .bg-\[\#101622\]\/60 {
+  background-color: #FFFFFF !important;
+}
+
+html.light .bg-\[\#151E2B\],
+html.light .bg-\[\#151E2B\]\/95,
+html.light .bg-\[\#151E2B\]\/80,
+html.light .bg-\[\#151E2B\]\/75,
+html.light .bg-\[\#151E2B\]\/70,
+html.light .bg-\[\#151E2B\]\/60 {
+  background-color: #F8FAFC !important;
+}
+
+html.light .from-\[\#151E2B\] {
+  --tw-gradient-from: #FFFFFF var(--tw-gradient-from-position) !important;
+}
+
+html.light .to-\[\#101622\] {
+  --tw-gradient-to: #F8FAFC var(--tw-gradient-to-position) !important;
+}
+
+html.light .text-\[\#F5F7FA\],
+html.light .text-\[\#F5F7FA\]\/90,
+html.light .text-\[\#F5F7FA\]\/80 {
+  color: #0F172A !important;
+}
+
+html.light .text-\[\#929BAD\],
+html.light .text-\[\#929BAD\]\/80,
+html.light .text-\[\#929BAD\]\/70 {
+  color: #475569 !important;
+}
+
+html.light .text-\[\#20D6C7\] {
+  color: #0D9488 !important;
+}
+
+html.light .text-\[\#27D69B\] {
+  color: #059669 !important;
+}
+
+html.light .text-\[\#FF647C\] {
+  color: #E11D48 !important;
+}
+
+html.light .text-\[\#C4B5FD\],
+html.light .text-\[\#B99BFF\] {
+  color: #6D28D9 !important;
+}
+
+html.light .text-white\/15 {
+  color: rgba(15, 23, 42, 0.14) !important;
+}
+
+html.light .border-white\/10,
+html.light .border-white\/12,
+html.light .border-white\/15,
+html.light .border-white\/\[0\.08\],
+html.light .border-white\/\[0\.07\],
+html.light .border-white\/\[0\.06\],
+html.light .border-white\/\[0\.05\],
+html.light .border-white\/\[0\.04\] {
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+html.light .divide-white\/\[0\.07\] > :not([hidden]) ~ :not([hidden]),
+html.light .divide-white\/\[0\.06\] > :not([hidden]) ~ :not([hidden]),
+html.light .divide-white\/\[0\.05\] > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+html.light .bg-white\/\[0\.08\],
+html.light .bg-white\/\[0\.07\],
+html.light .bg-white\/\[0\.06\],
+html.light .bg-white\/\[0\.05\],
+html.light .bg-white\/\[0\.04\],
+html.light .bg-white\/\[0\.03\],
+html.light .bg-white\/\[0\.02\] {
+  background-color: rgba(15, 23, 42, 0.05) !important;
+}
+
+html.light .hover\:bg-white\/\[0\.06\]:hover,
+html.light .hover\:bg-white\/\[0\.05\]:hover,
+html.light .hover\:bg-white\/\[0\.04\]:hover,
+html.light .hover\:bg-white\/\[0\.03\]:hover,
+html.light .hover\:bg-white\/\[0\.025\]:hover,
+html.light .hover\:bg-white\/\[0\.02\]:hover,
+html.light .hover\:bg-white\/\[0\.12\]:hover,
+html.light .hover\:bg-white\/10:hover {
+  background-color: rgba(15, 23, 42, 0.075) !important;
+}
+
+html.light .hover\:text-white:hover,
+html.light .hover\:text-\[\#F5F7FA\]:hover {
+  color: #0F172A !important;
+}
+
+html.light .placeholder\:text-\[\#929BAD\]::placeholder {
+  color: #64748B !important;
+}
+
+html.light .recharts-default-tooltip,
+html.light .recharts-tooltip-wrapper .recharts-default-tooltip {
+  background-color: #FFFFFF !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+  color: #0F172A !important;
+  box-shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.2) !important;
+}
+
+html.light .recharts-tooltip-label {
+  color: #0F172A !important;
+}
+
+/* Keep primary gradient CTA buttons dark text or white text cleanly */
+html.light .pw-btn-primary {
+  color: #FFFFFF !important;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--pw-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(146, 155, 173, 0.28);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(146, 155, 173, 0.48);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
